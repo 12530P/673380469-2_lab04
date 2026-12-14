@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My jQuery Self-Study</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 30px;
+            line-height: 1.6;
+        }
+        #pink-box {
+            background-color: #e28ad3;
+            border: 1px solid #222;
+            padding: 15px 20px;
+            width: 340px;
+            margin-bottom: 12px;
+        }
+        #pink-box p {
+            margin: 8px 0;
+        }
+        .box {
+            width: 220px;
+            height: 120px;
+            background-color: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.25s ease;
+        }
+        .highlight {
+            background-color: #f1c40f;
+            color: #2c3e50;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        button {
+            padding: 8px 14px;
+            margin: 4px 2px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="main-title">เริ่มต้นใช้งาน jQuery</h1>
+    <p id="description">ข้อความตัวอย่างสำหรับทดสอบการเปลี่ยนแปลงด้วย jQuery (ลองชี้เมาส์หรือคลิก)</p>
+
+    <div id="pink-box">
+        <p>patcharapon kaewmaleephan</p>
+        <p>patcharapon kaewmaleephan</p>
+        <p>patcharapon kaewmaleephan</p>
+    </div>
+    <button type="button" id="btn-remove">Remove div element</button>
+
+    <hr>
+
+    <h3>1. Effects (Hide / Show / Toggle)</h3>
+    <button type="button" id="btn-hide">ซ่อนกล่อง (Hide)</button>
+    <button type="button" id="btn-show">แสดงกล่อง (Show)</button>
+    <button type="button" id="btn-toggle">สลับซ่อน/แสดง (Toggle)</button>
+    <div id="my-box" class="box">กล่องทดสอบ jQuery</div>
+
+    <hr>
+
+    <h3>2. DOM & CSS Manipulation</h3>
+    <button type="button" id="btn-text">เปลี่ยนข้อความหัวข้อ</button>
+    <button type="button" id="btn-css">เปลี่ยนสีกล่อง</button>
+    <button type="button" id="btn-class">เพิ่ม/ลบ Class ไฮไลต์</button>
+
+    <hr>
+
+    <h3>3. Event & Append รายการใหม่</h3>
+    <input type="text" id="item-input" placeholder="พิมพ์ข้อความที่นี่...">
+    <button type="button" id="btn-add">เพิ่มรายการ</button>
+    <ul id="item-list">
+        <li>รายการที่ 1</li>
+        <li>รายการที่ 2</li>
+    </ul>
+
+    <script src="js/myjQuery.js"></script>
+
+</body>
+</html>

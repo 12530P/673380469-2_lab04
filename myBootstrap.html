@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Bootstrap 5 - Interactive</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .progress {
+            height: 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .progress-bar {
+            transition: width 0.35s ease;
+        }
+        .search-hit {
+            outline: 3px solid #ffc107;
+            border-radius: 6px;
+        }
+        body.dark-mode {
+            background-color: #121212;
+            color: #f8f9fa;
+        }
+        body.dark-mode .card,
+        body.dark-mode .list-group-item {
+            background-color: #1e1e1e;
+            color: #f8f9fa;
+            border-color: #343a40;
+        }
+        body.dark-mode .form-control,
+        body.dark-mode .form-select {
+            background-color: #2b2b2b;
+            color: #f8f9fa;
+            border-color: #495057;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast แจ้งเตือนมุมขวาล่าง -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+        <div id="liveToast" class="toast align-items-center text-white bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">พร้อมใช้งาน!</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar 1: สีอ่อน (bg-light) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-2 shadow-sm" id="sec-navbar1">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-bootstrap-fill text-primary me-1"></i>MilerDev</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav1" aria-controls="navbarNav1" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav1">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Services</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Dropdown Link
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Action</a></li>
+                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#infoModal">เปิดหน้าต่าง Info Modal</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <form class="d-flex gap-2" id="navSearchForm">
+                    <input class="form-control form-control-sm" type="search" id="navSearchInput" placeholder="ค้นหาในหน้า (เช่น 25%, dark)...">
+                    <button class="btn btn-outline-primary btn-sm text-nowrap" type="submit">ค้นหา</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Navbar 2: สีเข้ม (bg-dark) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-2" id="sec-navbar2">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">MilerDev</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav2" aria-controls="navbarNav2" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav2">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Services</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Dropdown Link
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="#">Action</a></li>
+                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <button type="button" class="btn btn-outline-light btn-sm" id="btnToggleTheme">
+                    <i class="bi bi-moon-stars me-1"></i>สลับธีมมืด/สว่าง
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Navbar 3: สีน้ำเงิน (bg-primary) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4" id="sec-navbar3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">MilerDev</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav3" aria-controls="navbarNav3" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav3">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Services</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Dropdown Link
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Action</a></li>
+                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ส่วนควบคุมและแสดง Progress Bars -->
+    <div class="container pb-5" id="sec-progress">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h5 class="card-title mb-0">แผงควบคุม Progress Bars แบบ Interactive</h5>
+                    <div class="btn-group" role="group" aria-label="Controls">
+                        <button type="button" class="btn btn-success btn-sm" id="btnPlus10">+10% ทุกแถบ</button>
+                        <button type="button" class="btn btn-warning btn-sm" id="btnMinus10">-10% ทุกแถบ</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="btnReset">รีเซ็ตค่าเริ่มต้น</button>
+                    </div>
+                </div>
+
+                <div class="row g-3 align-items-center mb-3">
+                    <div class="col-md-6">
+                        <label for="globalRange" class="form-label mb-1">
+                            กำหนดค่าอ้างอิง Slider: <strong id="rangeValueLabel">50%</strong>
+                        </label>
+                        <input type="range" class="form-range" min="0" max="100" step="5" value="50" id="globalRange">
+                    </div>
+                    <div class="col-md-6 d-flex flex-wrap gap-3 pt-md-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="toggleStriped" checked>
+                            <label class="form-check-label" for="toggleStriped">ลายแถบ (Striped)</label>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="toggleAnimated" checked>
+                            <label class="form-check-label" for="toggleAnimated">แอนิเมชัน (Animated)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <!-- เพิ่มแถบ Progress Bar ใหม่ -->
+                <form class="row g-2 align-items-center" id="addBarForm">
+                    <div class="col-sm-5">
+                        <select class="form-select form-select-sm" id="newBarColor" aria-label="เลือกสีแถบใหม่">
+                            <option value="bg-primary">สีน้ำเงิน (bg-primary)</option>
+                            <option value="bg-secondary">สีเทา (bg-secondary)</option>
+                            <option value="bg-success">สีเขียว (bg-success)</option>
+                            <option value="bg-danger">สีแดง (bg-danger)</option>
+                            <option value="bg-warning text-dark">สีเหลือง (bg-warning)</option>
+                            <option value="bg-info text-dark">สีฟ้าอ่อน (bg-info)</option>
+                            <option value="bg-dark">สีเข้ม (bg-dark)</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="number" class="form-control form-control-sm" id="newBarPercent" min="0" max="100" value="75" placeholder="เปอร์เซ็นต์ (0-100)">
+                    </div>
+                    <div class="col-sm-3 d-grid">
+                        <button type="submit" class="btn btn-primary btn-sm">+ เพิ่มแถบใหม่</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- รายการ Progress Bars -->
+        <div id="progressList">
+            <div class="progress mb-3" data-initial="10">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 10%;" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">10%</div>
+            </div>
+
+            <div class="progress mb-3" data-initial="25">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-warning text-dark" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">25%</div>
+            </div>
+
+            <div class="progress mb-3" data-initial="35">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-danger" role="progressbar" style="width: 35%;" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">35%</div>
+            </div>
+
+            <div class="progress mb-3" data-initial="50">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-info text-dark" role="progressbar" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">50%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal ตัวอย่างจาก Dropdown -->
+    <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="infoModalLabel">ลูกเล่น Bootstrap 5 ที่เพิ่มเข้ามา</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    หน้านี้รวม Navbar 3 สี, ปุ่มควบคุมค่า Progress Bars, Slider, สวิตช์เปิด/ปิด Striped &amp; Animated, ฟอร์มเพิ่มแถบใหม่, ช่องค้นหา และโหมดมืด/สว่างไว้ครบครับ
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- เรียกใช้งานไฟล์ JavaScript แยกในโฟลเดอร์ js -->
+    <script src="js/myBootstrap.js"></script>
+</body>
+</html>
