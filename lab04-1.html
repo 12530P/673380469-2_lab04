@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 04-1</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 24px;
+    }
+    .animal-img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px;
+      vertical-align: middle;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="heading">DOM example</h1>
+  <button id="changeBtn" type="button">Change!</button>
+
+  <ul id="colorList">
+    <li data-color="red">Red</li>
+    <li data-color="green">Green</li>
+    <li data-color="blue">Blue</li>
+    <li data-color="yellow">Yellow</li>
+    <li data-color="grey">Grey</li>
+    <li data-color="black">Black</li>
+  </ul>
+
+  <ul id="animalList">
+    <li data-animal="dog">Dog</li>
+    <li data-animal="cat">Cat</li>
+  </ul>
+
+  <script src="js/lab04-1.js"></script>
+</body>
+</html>

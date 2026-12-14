@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 04-2 - jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+      background-color: white;
+      color: #111;
+    }
+    .panel {
+      max-width: 560px;
+      padding: 16px 20px;
+    }
+    h3 {
+      margin: 12px 0 10px;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #d0d7de;
+      margin: 16px 0;
+    }
+    input[type="number"],
+    input[type="text"] {
+      padding: 4px 8px;
+      font-size: 1rem;
+    }
+    input[type="number"] {
+      width: 90px;
+    }
+    .out-box {
+      width: 190px;
+      background-color: #fff;
+      color: #111;
+    }
+    button {
+      padding: 4px 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    label {
+      margin-right: 12px;
+      cursor: pointer;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    #guessStatus {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #d90429;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h3>1. Increment บวกเพิ่มทีละ 1</h3>
+    <button id="btnInc" type="button">บวก 1</button>
+    <input id="incInput" type="number" value="0" />
+
+    <hr />
+
+    <h3>2. Add numbers</h3>
+    <input id="num1" type="number" value="5" />
+    <span>+</span>
+    <input id="num2" type="number" value="4" />
+    <button id="btnAdd" type="button">คำนวณ</button>
+    <input id="addResult" class="out-box" type="text" readonly />
+
+    <hr />
+
+    <h3>3. จำนวนเฉพาะ (Prime number)?</h3>
+    <input id="primeInput" type="number" value="47" />
+    <button id="btnPrime" type="button">จำนวนเฉพาะ?</button>
+    <input id="primeResult" class="out-box" type="text" readonly />
+
+    <hr />
+
+    <h3>4. ทายตัวเลข 0-100?</h3>
+    <input id="guessInput" type="number" min="0" max="100" value="35" />
+    <button id="btnGuess" type="button">เดาเลย</button>
+    <p id="guessCountText">เดาครั้งที่: 0</p>
+    <div id="guessStatus"></div>
+
+    <hr />
+
+    <h3>5. Choose Background Color</h3>
+    <label><input type="radio" name="bgColor" value="white" checked /> White</label>
+    <label><input type="radio" name="bgColor" value="teal" /> Teal</label>
+    <label><input type="radio" name="bgColor" value="grey" /> Grey</label>
+    <label><input type="radio" name="bgColor" value="lightblue" /> Light Blue</label>
+    <label><input type="radio" name="bgColor" value="lightgreen" /> Light Green</label>
+    <label><input type="radio" name="bgColor" value="lightpink" /> Light Pink</label>
+  </div>
+
+  <script src="js/lab04-2.js"></script>
+</body>
+</html>
